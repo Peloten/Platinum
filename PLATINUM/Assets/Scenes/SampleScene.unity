@@ -270,9 +270,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   targetTr: {fileID: 656084299}
-  dist: 10
+  distance: 6
   height: 3
-  dampTrace: 20
+  followSpeed: 15
+  mouseSensitivity: 3
+  minPitch: -20
+  maxPitch: 60
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,6 +484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
   moveActionName: Move
   jumpActionName: Jump
+  runActionName: run
 --- !u!114 &656084302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,6 +498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   moveSpeed: 5
+  runSpeed: 8
   jumpForce: 7
   groundLayer:
     serializedVersion: 2
@@ -503,6 +508,7 @@ MonoBehaviour:
   playerAnimController: {fileID: 7245418965628293501}
   isGrounded: 0
   isJumped: 0
+  rotateSpeed: 10
 --- !u!54 &656084303
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -527,7 +533,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!1 &832575517
@@ -2684,8 +2690,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63a2fdbd2b8d1c44b797404a4cdacbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimController
-  playerInputReader: {fileID: 656084301}
-  playerMove: {fileID: 656084302}
   animator: {fileID: 7245418965628293500}
   movementParameterName: Base Layer.Movement
   speedParameterName: Speed
